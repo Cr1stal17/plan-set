@@ -1,4 +1,4 @@
-const V='plan-set-e877bb0f3c';
+const V='plan-set-0fea398bfc';
 const F=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('plan-set-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
